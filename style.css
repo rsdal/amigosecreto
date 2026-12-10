@@ -164,7 +164,9 @@ dialog::backdrop { background: rgb(0 0 0 / .7); }
 .outros h2 { margin: 0; }
 .dado { font-size: 4rem; display: inline-block; }
 .dado.girando { animation: girar .8s ease; }
-.rodape { opacity: .7; font-size: .9rem; }
+.rodape { margin: 24px 0; font-size: .9rem; }
+.rodape p { margin: 8px 0; opacity: .7; }
+.rodape .criatividade { opacity: 1; font-size: 1.15rem; font-weight: 700; color: var(--destaque); }
 
 .confete {
   position: fixed;

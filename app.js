@@ -136,20 +136,26 @@ function responder(nota) {
   $("certeza").showModal();
 }
 
-// O botão "Tenho certeza" foge duas vezes antes de se render.
-function fugir(evento) {
-  if (semAnimacao || fugas >= 2) return false;
-  evento.preventDefault();
-  fugas++;
-  const x = fugas === 1 ? -70 : 70; // só para os lados: não sai da janelinha
+// O botão "Tenho certeza" sempre pula para o outro lado.
+const DESCULPAS = [
+  "Opa, escorregou! 🙃",
+  "Pensa bem...",
+  "Quase! Só que não.",
+  "Esse botão também gosta do Rafael.",
+  "Desiste, o 10 está logo ali. 👆",
+];
+function fugir() {
+  // Só para os lados, sem sair da janelinha em telas estreitas.
+  const x = (fugas % 2 === 0 ? -1 : 1) * Math.min(95, innerWidth * 0.22);
   $("manter").style.transform = `translateX(${x}px) rotate(${x / 8}deg)`;
-  $("certeza-texto").textContent = fugas === 1 ? "Opa, escorregou! 🙃" : "Pensa bem...";
-  return true;
+  $("certeza-texto").textContent = DESCULPAS[fugas % DESCULPAS.length];
+  fugas++;
 }
-$("manter").addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") fugir(e); });
+$("manter").addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") fugir(); });
 $("manter").addEventListener("click", (e) => {
-  // e.detail === 0 é teclado: não foge, para ninguém ficar preso.
-  if (e.detail !== 0 && fugir(e)) return;
+  // Mouse e toque nunca acertam. e.detail === 0 é teclado: passa,
+  // para quem não usa mouse não ficar preso.
+  if (e.detail !== 0) return fugir();
   $("certeza").close();
   mostrarPresentes(notaEscolhida);
 });
