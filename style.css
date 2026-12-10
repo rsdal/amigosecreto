@@ -1,0 +1,196 @@
+:root {
+  --fundo: #1f130d;
+  --cartao: #fff6ea;
+  --texto: #fff6ea;
+  --tinta: #33201a;
+  --destaque: #ffb627;
+  --vermelho: #d7263d;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: ui-rounded, "Segoe UI", system-ui, sans-serif;
+  background: radial-gradient(circle at 50% 0, #5a3222, var(--fundo) 70%) fixed;
+  color: var(--texto);
+  text-align: center;
+  overflow-x: hidden;
+}
+
+main { max-width: 900px; margin: 0 auto; padding: 24px 16px 48px; }
+a { color: var(--destaque); }
+h1 { font-size: clamp(1.8rem, 6vw, 3rem); margin: 12px 0; text-wrap: balance; }
+h1:focus { outline: none; }
+
+#fundo { position: fixed; inset: 0; pointer-events: none; z-index: -1; overflow: hidden; }
+#fundo span {
+  position: absolute;
+  top: -10%;
+  font-size: 28px;
+  opacity: .18;
+  animation: cair linear infinite;
+}
+
+.tela { animation: entrar .5s ease both; }
+
+.selo {
+  display: inline-block;
+  margin: 0;
+  padding: 6px 14px;
+  border-radius: 99px;
+  background: var(--vermelho);
+  font-weight: 700;
+}
+
+.nome { color: var(--destaque); display: inline-block; animation: balancar 2s ease-in-out infinite; }
+
+#carinha { font-size: clamp(5rem, 22vw, 8rem); line-height: 1.2; }
+#carinha.pulo { animation: pulo .4s ease; }
+#legenda { min-height: 3em; font-size: 1.15rem; }
+
+#notas { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; max-width: 420px; margin: 0 auto; }
+
+.nota {
+  width: 60px;
+  height: 60px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--cartao);
+  color: var(--tinta);
+  font: 800 1.4rem inherit;
+  font-family: inherit;
+  cursor: pointer;
+  animation: surgir .4s ease both;
+  transition: scale .15s, background .15s;
+}
+.nota:hover, .nota:focus-visible { scale: 1.2; background: var(--destaque); }
+.nota:last-child { background: var(--destaque); box-shadow: 0 0 24px var(--destaque); }
+
+.botao {
+  display: inline-block;
+  padding: 12px 20px;
+  border: 2px solid var(--vermelho);
+  border-radius: 99px;
+  background: var(--vermelho);
+  color: #fff;
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: scale .15s, transform .25s;
+}
+.botao:hover { scale: 1.05; }
+.botao.fantasma { background: transparent; border-color: currentColor; color: inherit; }
+
+dialog {
+  width: min(92vw, 420px);
+  border: 0;
+  border-radius: 24px;
+  padding: 24px;
+  background: var(--cartao);
+  color: var(--tinta);
+  text-align: center;
+  overflow: visible;
+}
+dialog[open] { animation: tremer .5s ease; }
+dialog::backdrop { background: rgb(0 0 0 / .7); }
+.drama { font-size: 5rem; animation: balancar 1s ease-in-out infinite; }
+.escolhas { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+#virar-dez { font-size: 1.3rem; animation: pulsar 1s ease-in-out infinite; }
+
+.maquina {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  margin: 24px 0;
+  padding: 20px;
+  border-radius: 20px;
+  background: var(--cartao);
+  color: var(--tinta);
+  text-align: left;
+}
+.maquina img, .maquina .desenho { width: 180px; flex: none; }
+.maquina h2 { margin: 0 0 4px; }
+.maquina a { color: var(--vermelho); }
+.alerta { padding: 10px 14px; border-radius: 12px; background: var(--destaque); }
+
+.faixa {
+  margin: 32px 0;
+  padding: 16px;
+  border: 2px dashed rgb(255 246 234 / .25);
+  border-radius: 24px;
+  opacity: 0;
+  translate: 0 40px;
+  transition: opacity .6s, translate .6s;
+}
+.faixa.visivel { opacity: 1; translate: 0; }
+.faixa.sua { border: 3px solid var(--destaque); box-shadow: 0 0 32px rgb(255 182 39 / .35); }
+.faixa h2 { margin: 0; }
+.media { margin: 4px 0; opacity: .8; }
+.aqui { color: var(--destaque); font-weight: 800; animation: pulsar 1.2s ease-in-out infinite; }
+
+.grade { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; margin-top: 12px; }
+
+.cartao {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 260px;
+  padding: 16px;
+  border-radius: 18px;
+  background: var(--cartao);
+  color: var(--tinta);
+  transition: transform .25s;
+}
+.cartao:hover { transform: translateY(-8px) rotate(-1.5deg); }
+.cartao h3 { margin: 8px 0 0; }
+.cartao .botao { margin-top: auto; }
+.figura { width: 100%; height: 140px; }
+.figura img, .figura .desenho, .figura svg { width: 100%; height: 100%; object-fit: contain; }
+.cartao:hover .desenho { animation: balancar .6s ease-in-out infinite; }
+.gota { animation: pingar 1.2s ease-in infinite; }
+.aviso { margin: 0 0 4px; padding: 4px 10px; border-radius: 8px; background: var(--destaque); font-size: .9rem; font-weight: 700; }
+.preco { font-size: 1.5rem; font-weight: 800; margin: 8px 0; }
+
+.outros {
+  margin: 32px auto;
+  padding: 24px;
+  border-radius: 24px;
+  background: linear-gradient(135deg, #3b2a73, #14636b);
+}
+.outros h2 { margin: 0; }
+.dado { font-size: 4rem; display: inline-block; }
+.dado.girando { animation: girar .8s ease; }
+.rodape { opacity: .7; font-size: .9rem; }
+
+.confete {
+  position: fixed;
+  top: -40px;
+  z-index: 10;
+  pointer-events: none;
+  animation: confete linear forwards;
+}
+
+@keyframes cair { to { transform: translateY(120vh) rotate(360deg); } }
+@keyframes confete { to { transform: translateY(110vh) rotate(540deg); } }
+@keyframes entrar { from { opacity: 0; transform: translateY(24px); } }
+@keyframes surgir { from { opacity: 0; transform: scale(0); } }
+@keyframes pulo { 40% { transform: scale(1.25) rotate(-8deg); } }
+@keyframes balancar { 0%, 100% { rotate: -4deg; } 50% { rotate: 4deg; } }
+@keyframes pulsar { 50% { transform: scale(1.07); } }
+@keyframes tremer { 20%, 60% { translate: -10px; } 40%, 80% { translate: 10px; } }
+@keyframes girar { to { transform: rotate(720deg); } }
+@keyframes pingar { from { transform: translateY(-4px); } to { transform: translateY(10px); opacity: 0; } }
+
+@media (max-width: 560px) {
+  .maquina { flex-direction: column; text-align: center; }
+  .cartao { width: 100%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  #fundo { display: none; }
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Amigo Secreto do Rafael ☕</title>
+  <meta name="description" content="O quanto você gosta do Rafael? Responda com cuidado.">
+  <meta property="og:title" content="Amigo Secreto do Rafael ☕">
+  <meta property="og:description" content="O quanto você gosta do Rafael? Responda com cuidado.">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎁</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div id="fundo" aria-hidden="true"></div>
+
+  <main>
+    <!-- Tela 1: a pergunta -->
+    <section id="tela-pergunta" class="tela">
+      <p class="selo">🎄 Amigo secreto 🎄</p>
+      <h1>O quanto você gosta do <span class="nome">Rafael</span>?</h1>
+      <div id="carinha" aria-hidden="true">🤔</div>
+      <p id="legenda" aria-live="polite">De 0 a 10. Sem pressão. (Muita pressão.)</p>
+      <div id="notas" role="group" aria-label="Nota de 0 a 10"></div>
+    </section>
+
+    <!-- Tela 2: os presentes -->
+    <section id="tela-presentes" class="tela" hidden>
+      <p class="selo" id="sua-nota"></p>
+      <h1 id="titulo-resultado" tabindex="-1"></h1>
+      <p id="subtitulo-resultado"></p>
+
+      <aside class="maquina">
+        <img src="https://assets.breville.com/cdn-cgi/image/width=686,format=auto,quality=75/BES450/SES450EUK_CAROUSEL1.png"
+             alt="Máquina de café Sage Bambino" data-desenho="maquina">
+        <div>
+          <h2>Essa é a máquina que eu tenho</h2>
+          <p><a href="https://www.sageappliances.com/en-gb/product/bes450?sku=SES450BSS4GUK1" target="_blank" rel="noopener">Sage Bambino (BES450)</a></p>
+          <p class="alerta">⚠️ Se for comprar qualquer coisa, compre <strong>53,5&nbsp;mm</strong> ou <strong>54&nbsp;mm no máximo</strong>.</p>
+        </div>
+      </aside>
+
+      <div id="faixas"></div>
+
+      <article class="outros">
+        <div class="dado" aria-hidden="true">🎲</div>
+        <h2>Outros</h2>
+        <p>Não quer café nem cerveja? Deixe o destino nerd escolher.</p>
+        <button type="button" id="sortear" class="botao">Sortear coisa nerd</button>
+        <p id="sorteado" aria-live="polite"></p>
+      </article>
+
+      <p class="rodape">* Preços estimados. Confira o valor no anúncio.</p>
+      <button type="button" id="voltar" class="botao fantasma">↩ Mudar minha nota</button>
+    </section>
+  </main>
+
+  <dialog id="certeza" aria-labelledby="certeza-titulo">
+    <div class="drama" aria-hidden="true">🥺</div>
+    <h2 id="certeza-titulo">Você tem certeza?</h2>
+    <p id="certeza-texto"></p>
+    <div class="escolhas">
+      <button type="button" id="virar-dez" class="botao">Não! É 10 ❤️</button>
+      <button type="button" id="manter" class="botao fantasma">Tenho certeza</button>
+    </div>
+  </dialog>
+
+  <script src="itens.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
